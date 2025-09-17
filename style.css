@@ -1,0 +1,113 @@
+*, *::after, *::before {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+main.container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.list-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    box-shadow: 0 16px 70px rgba(0, 0, 0, .2);
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+
+.list-wrapper input {
+    padding: 0.6rem 0.8rem 0.6rem 0;
+    border: none;
+    outline: none;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    width: 100%;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Raleway', sans-serif;
+}
+
+.search-results {
+    display: flex;
+    flex-direction: column;
+    max-height: 300px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    position: relative;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Raleway', sans-serif;
+}
+
+.search-results ul li:not(.title) {
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.search-results ul .title {
+    color: rgb(139, 139, 139);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Raleway', sans-serif;
+    padding: 0.5rem 0;
+}
+
+.search-results ul .option {
+    position: relative;
+    padding: 0.9rem 0.5rem;
+    color: rgb(139, 139, 139);
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Raleway', sans-serif;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.search-results ul {
+    position: relative;
+    transition: left 250ms ease-out,
+                opacity 250ms ease-out;
+}
+
+.selector {
+    position: absolute;
+    top: 11%;
+    left: 0;
+    right: 0;
+    background-color: rgba(99, 99, 99, 0.2);
+    border-radius: 0.3rem;
+    transition: top 150ms ease-in;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.search-results ul li.selected {
+    color: rgba(19, 19, 19);
+}
+
+ul.animation {
+    animation: slidein 250ms ease-out;
+}
+
+@keyframes slidein {
+    from {
+        left: 50%;
+        opacity: 0;
+    }
+    to {
+        left: 0;
+        opacity: 1;
+    }
+}
